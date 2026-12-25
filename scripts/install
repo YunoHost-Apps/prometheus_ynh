@@ -7,6 +7,7 @@ ynh_app_setting_set --key=password --value=$password
 hash=$(printf '%s' "$password" | python3 -c 'import sys, bcrypt; print(bcrypt.hashpw(sys.stdin.buffer.read(), bcrypt.gensalt()).decode())')
 ynh_app_setting_set --key=hash --value=$hash
 ynh_app_setting_set --key=protect_against_basic_auth_spoofing --value=false
+ynh_app_setting_set --key=new_password --value=""
 
 #=================================================
 # DOWNLOAD, CHECK AND UNPACK SOURCE
