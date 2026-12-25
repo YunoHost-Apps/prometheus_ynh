@@ -31,6 +31,10 @@ else
     hash=$(ynh_app_setting_get --app=$app --key=hash)
 fi
 
+if [ -z "${new_password:-}" ]; then
+	ynh_app_setting_set --key=new_password --value=""
+fi
+
 ynh_config_add --template="web.yml" --destination="$install_dir/web.yml"
 
 #=================================================
