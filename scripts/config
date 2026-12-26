@@ -1,0 +1,25 @@
+#!/bin/bash
+
+source /usr/share/yunohost/helpers
+
+ynh_abort_if_errors
+
+#=================================================
+# SPECIFIC SETTERS
+#=================================================
+
+set__new_password() {
+
+    # user's password encryption
+    ynh_print_info "Encrypting the new password..."
+    password=$(python3 -c 'import sys, bcrypt; print(bcrypt.hashpw(sys.stdin.buffer.read(), bcrypt.gensalt()).decode())')
+    ynh_app_setting_set --key=password --value="$password"
+
+    # save the new setting in the config file
+    ynh_print_info "Saving the new password in configuration file..."
+    ynh_write_var_in_file --file="$install_dir/web.yml" --key="password" --value="$password"
+}
+
+#=================================================
+
+ynh_app_config_run "$1"
