@@ -1,0 +1,18 @@
+version = "1.0"
+
+[main]
+name.en = "Prometheus configuration"
+name.fr = "Configuration de Prometheus"
+
+services = ["__APP__"]
+
+[main.options]
+name.en = "Configure Prometheus options"
+name.fr = "Options de configuration de Prometheus"
+
+[main.options.new_password]
+ask.en = "Set a new admin password"
+ask.fr = "Changer le mot de passe administrateur"
+type = "string"
+help.en = "You can easily change the password of your Prometheus. Just put the desired password in the text input."
+help.fr = "Vous pouvez facilement changer le mot de passe de votre Prometheus. Renseignez juste le mot de passe désiré dans le champ de saisie."

@@ -7,7 +7,7 @@ name = "Prometheus"
 description.en = "Monitoring system and time series database"
 description.fr = "Supervision chronologique de systèmes et services"
 
-version = "3.12.0~ynh1"
+version = "3.17.0~ynh1"
 
 maintainers = ["tituspijean"]
 
@@ -40,20 +40,38 @@ ram.runtime = "50M"
     type = "path"
     default = "/prometheus"
 
+    [install.init_main_permission]
+    type = "group"
+    default = "admins"
+
+    [install.init_api_permission]
+    type = "group"
+    default = "admins"
+    ask.en = "Choose which group can access the API"
+    ask.fr = "Choisissez quel groupe peut accéder à l'API"
+    help.en = "Choose which group can access the API. If you select `visitors` without further action, the API and metrics will be completely open. This is not recommended, read the app's configuration page after installation to set up credentials."
+    help.fr = "Choisissez quel groupe peut accéder à l'API. Si vous sélectionnez `visiteurs` sans d'autre action, alors l'API et les métriques seront complètement ouvertes. Cela n'est pas recommandé, consultez la page de configuration de l'app après installation pour mettre en place des authentifiants."
+
+    [install.admin]
+    type = "user"
+
+    [install.password]
+    type = "password"
+
 [resources]
     [resources.sources]
     [resources.sources.main]
-    i386.url = "https://github.com/prometheus/prometheus/releases/download/v3.12.0/prometheus-3.12.0.linux-386.tar.gz"
-    i386.sha256 = "c8e0591b1b8ba2783091635aa4d9d86ab7f90dae527451608a6c4a72d20002e7"
+    i386.url = "https://github.com/prometheus/prometheus/releases/download/v3.17.0/prometheus-3.17.0.linux-386.tar.gz"
+    i386.sha256 = "623cdf65c441a05f264796adbfa379fa6a70da75569c085976ef87381512aabf"
 
-    amd64.url = "https://github.com/prometheus/prometheus/releases/download/v3.12.0/prometheus-3.12.0.linux-amd64.tar.gz"
-    amd64.sha256 = "20da47f8e5303f74aecb78edd7f7e39041dac08ac4939dba75efd7a900ae8867"
+    amd64.url = "https://github.com/prometheus/prometheus/releases/download/v3.17.0/prometheus-3.17.0.linux-amd64.tar.gz"
+    amd64.sha256 = "9a73a05033c76ccec9dba2285eabdd897d347186908fa79417356f915fdb9427"
 
-    armhf.url = "https://github.com/prometheus/prometheus/releases/download/v3.12.0/prometheus-3.12.0.linux-armv7.tar.gz"
-    armhf.sha256 = "bdf6da71949a0d4a03d25cc1439d7bd6facf7b1eb98d00ee6cf90fd2872a316a"
+    armhf.url = "https://github.com/prometheus/prometheus/releases/download/v3.17.0/prometheus-3.17.0.linux-armv7.tar.gz"
+    armhf.sha256 = "36b49e63dd656bd6fb0490983f2ee5a6944a1e52abcf35e405a8cd6271bbe121"
 
-    arm64.url = "https://github.com/prometheus/prometheus/releases/download/v3.12.0/prometheus-3.12.0.linux-arm64.tar.gz"
-    arm64.sha256 = "281492bf04ed171cb09d24377e9777f56e55ccb6445ef197b66bd1693bd9b7f1"
+    arm64.url = "https://github.com/prometheus/prometheus/releases/download/v3.17.0/prometheus-3.17.0.linux-arm64.tar.gz"
+    arm64.sha256 = "149efa3659ecb9b656f49ed1c3f6527e5d069730a0f7f54e072afa8f2377ae04"
 
     autoupdate.strategy = "latest_github_release"
     autoupdate.asset.i386 = ".*linux-386.tar.gz"
@@ -67,11 +85,14 @@ ram.runtime = "50M"
 
     [resources.permissions]
     main.url = "/"
-    main.allowed = "admins"
+    main.auth_header = false
 
     api.url = "/api"
     api.show_tile = false
-    api.allowed = "visitors"
+    api.auth_header = false
 
     [resources.ports]
     main.default = 9090
+    
+    [resources.apt]
+    packages = "python3-bcrypt"
